@@ -1,6 +1,7 @@
 package Ziza_14_05;
 
 
+import java.util.Scanner;
 
 class Counter extends Thread{
     public void m(){
@@ -10,6 +11,9 @@ class Counter extends Thread{
     @Override
     public void run() {
         for(int i = 0; i < 10; i++){
+            if(Thread.interrupted()){
+                break;
+            }
             System.out.println("Counter:" + i);
             try {
                 Thread.sleep(1000);
@@ -17,6 +21,7 @@ class Counter extends Thread{
                 throw new RuntimeException(e);
             }
         }
+        System.out.println("Thread finished");
     }
 
 
@@ -24,10 +29,16 @@ class Counter extends Thread{
 
 
 public class Cas {
-    public static void main(String[] args){
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("Hello");
         Counter c = new Counter();
         c.start();
-        System.out.println("Hello");
+
+        Thread.sleep(4000);
+        c.interrupt();
+        c.join();
+
+        System.out.println("Program finished");
     }
 
 
