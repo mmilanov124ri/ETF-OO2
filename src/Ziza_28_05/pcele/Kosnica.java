@@ -11,7 +11,7 @@ public class Kosnica {
         this.kap = kap;
     }
 
-    public synchronized void dodaj() throws InterruptedException{
+    public synchronized void dodaj(int id) throws InterruptedException{
         while(med == kap) this.wait(); //WHILE UMESTO IF DA BI SE PROVERIO USLOV
             med++;
             this.notifyAll();

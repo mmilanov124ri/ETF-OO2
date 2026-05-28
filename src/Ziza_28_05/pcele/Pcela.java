@@ -13,7 +13,7 @@ public class Pcela extends Thread {
     public void run() {
         try {
             while (!interrupted()) {
-                kosnica.dodaj();
+                kosnica.dodaj(id);
                 int spavanje = (int) (100 + Math.random() * 100);
                 Thread.sleep(spavanje);
             }
