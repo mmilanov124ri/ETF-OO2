@@ -1,1 +1,4 @@
-Samo jedna nit moze biti
+dat je interfejs TextProcess sa metodom: void process(String text);,
+a) treba napraviti anonimnu lokalnu klasu koja implementira ovaj interfejs
+i ispisuje string odpozadi b) treba implementirati lambda funkciju koja uklanja
+spaceve iz prosledjenog stringa

@@ -2,7 +2,7 @@ package OO2_PKLK;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-class Magacin{
+class Magacint{
     private String[] faze = {"pack", "process", "labe", "ship"};
     private int trenutnaFaza = 0;
 
@@ -17,9 +17,9 @@ class Magacin{
 
 class Radnik extends Thread{
     private String ime;
-    private Magacin magacin;
+    private Magacint magacin;
 
-    public Radnik(String ime, Magacin magacin){
+    public Radnik(String ime, Magacint magacin){
         this.ime = ime;
         this.magacin = magacin;
     }
@@ -46,7 +46,7 @@ class Radnik extends Thread{
 
 public class ZadatakB3 {
     public static void main(String[] args) throws InterruptedException {
-        Magacin magacin = new Magacin();
+        Magacint magacin = new Magacint();
 
         Radnik r1 = new Radnik("Radnik1", magacin);
         Radnik r2 = new Radnik("Radnik2", magacin);
